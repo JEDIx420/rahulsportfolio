@@ -23,7 +23,7 @@
   --gutter: 7.6%;
   --footer: 120px;
   --ease: cubic-bezier(0.2, 0.76, 0.25, 1);
-  --spring: cubic-bezier(0.22, 1.6, 0.36, 1);
+  --spring: cubic-bezier(0.22, 1.12, 0.36, 1);
 }
 * {
   box-sizing: border-box;
@@ -248,16 +248,17 @@ nav a:hover::before {
   transform: translate(2px, -2px);
 }
 .talk {
-  gap: 18px;
-  min-height: 46px;
-  padding: 0 22px;
-  font-size: 1rem;
-  background: var(--paper);
-  color: var(--bg);
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  font-size: 1.05rem;
+}
+.talk svg {
+  color: var(--accent);
 }
 .talk:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent);
 }
 .icon {
   width: 52px;
@@ -293,8 +294,7 @@ nav a:hover::before {
   transform: translateY(4px);
 }
 @media (hover: hover) {
-  .pill:hover,
-  .actions .icon:hover {
+  .pill:hover {
     transform: translateY(-3px);
   }
 }
@@ -309,8 +309,7 @@ nav a:hover::before {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: radial-gradient(ellipse 49% 44% at 75% 44%, #46281a 0%, #211a14 50%, transparent 100%)
-    var(--bg);
+  background: var(--bg);
 }
 .intro::before,
 .contact::before {
@@ -328,14 +327,14 @@ nav a:hover::before {
   grid-template-columns: 50% 50%;
   align-items: center;
   min-height: min(860px, 100svh - var(--nav) - var(--rail));
-  padding-block: clamp(28px, 4svh, 68px) clamp(36px, 5svh, 80px);
+  padding-top: clamp(24px, 3svh, 52px);
 }
 .bio {
+  padding-bottom: clamp(36px, 5svh, 80px);
   position: relative;
   z-index: 1;
 }
 .eyebrow,
-.clients h2,
 .label {
   font: 650 0.78rem/1.4 var(--head);
   text-transform: uppercase;
@@ -346,10 +345,11 @@ nav a:hover::before {
   align-items: center;
   gap: 13px;
 }
-.eyebrow svg {
-  width: 2em;
-  height: 2em;
-  color: var(--accent);
+.bio .eyebrow::before {
+  content: '';
+  height: 2px;
+  width: 2.25em;
+  background: var(--accent);
 }
 h1 {
   font-size: min(10.7vw, 16.7svh, 10.75rem);
@@ -379,99 +379,86 @@ h1 em span {
   font-size: clamp(1.075rem, min(1.5vw, 2.45svh), 1.33rem);
   line-height: 1.48;
   letter-spacing: -0.018em;
-  color: var(--muted);
+  color: #d1d0cb;
   text-wrap: pretty;
 }
 .actions {
-  gap: 12px;
   margin-top: clamp(24px, 3.8svh, 40px);
 }
 .portrait {
   position: relative;
-  width: min(107%, 69svh);
+  width: min(98%, 65svh);
+  align-self: end;
   justify-self: center;
   margin-left: 6%;
-  color: #fffaee;
 }
 .portrait > svg {
   width: 100%;
   height: auto;
-  overflow: visible;
+  position: relative;
 }
-.orbit,
-.sun {
-  transform-origin: 325px 336px;
-}
-.spark {
-  fill: currentColor;
-}
-.seal {
+/* The light moves behind a stationary cutout. No canvas or pointer tracking. */
+.portrait::before,
+.portrait::after {
+  content: '';
   position: absolute;
-  bottom: 6%;
-  right: 10%;
-  width: 19%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--paper);
-  color: var(--bg);
-  transition:
-    transform 0.5s var(--spring),
-    background 0.3s;
+  pointer-events: none;
+  z-index: -1;
+  inset: -12% -65% -65%;
+  background: radial-gradient(
+    ellipse 49% 48% at 50% 52%,
+    #ff6827 4%,
+    #f14d16c9 30%,
+    #c6431c66 55%,
+    #60271e2a 78%,
+    transparent
+  );
 }
-.seal-text {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: currentColor;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-.seal svg:last-child {
-  width: 36%;
-  height: 36%;
-  transition: transform 0.4s var(--spring);
-}
-.seal:hover {
-  transform: scale(1.08);
-  background: var(--accent);
-}
-.seal:hover svg:last-child {
-  transform: translateY(9%);
+.portrait::after {
+  inset: 5% -56% -45% -35%;
+  background: radial-gradient(
+    ellipse 46% 49% at 52% 50%,
+    #ffac50ec 5%,
+    #ff7436a6 34%,
+    #ff37252a 68%,
+    transparent
+  );
 }
 
 /* Client marks use the original image crops. */
+.brand-band {
+  position: relative;
+  background: #eeeae2;
+  color: var(--bg);
+  border-bottom: 1px solid #d9d4ca;
+}
 .clients {
-  border-top: 1px solid var(--rule);
   min-height: var(--rail);
   padding-block: 14px;
-  gap: 5%;
+  gap: 4.5%;
 }
 .clients h2 {
   flex: none;
-  font-size: 0.72rem;
-  color: var(--muted);
-  letter-spacing: 0.13em;
-  line-height: 1.6;
+  font-size: clamp(1.16rem, 1.65vw, 1.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
 }
 .clients button {
-  text-transform: inherit;
   letter-spacing: inherit;
   text-align: inherit;
   min-height: 44px;
-  transition: color 0.3s;
+}
+.clients em {
+  font-size: 1.14em;
 }
 .clients button svg {
   display: inline-block;
-  color: var(--accent);
+  width: 0.85em;
+  height: 0.85em;
   vertical-align: middle;
-  transition: transform 0.4s var(--spring);
-}
-.clients button:hover {
-  color: var(--paper);
+  margin-bottom: 0.2em;
+  color: var(--accent);
+  transition: transform 0.4s var(--ease);
 }
 .clients button:hover svg {
   transform: translate(3px, -3px);
@@ -479,19 +466,16 @@ h1 em span {
 .clients ul {
   flex: 1;
   justify-content: space-between;
-  mix-blend-mode: screen;
+  filter: brightness(1.18) invert(1);
+  mix-blend-mode: multiply;
 }
 .clients li {
   overflow: hidden;
   position: relative;
-  opacity: 0.78;
-  transition:
-    opacity 0.3s,
-    transform 0.4s var(--ease);
+  transition: transform 0.35s var(--ease);
 }
 .clients li:hover {
-  opacity: 1;
-  transform: translateY(-3px);
+  transform: scale(1.055);
 }
 .clients img {
   position: absolute;
@@ -503,11 +487,11 @@ h1 em span {
   filter: grayscale(1) invert(1) contrast(1.25);
 }
 .aquaguard {
-  width: 14.7%;
+  width: 15.4%;
   aspect-ratio: 4.7;
 }
 .lakza {
-  width: 14.4%;
+  width: 15%;
   aspect-ratio: 4.55;
 }
 .lakza img {
@@ -515,7 +499,7 @@ h1 em span {
   filter: grayscale(1) brightness(1.28) contrast(1.6);
 }
 .dhathri {
-  width: 11.7%;
+  width: 12.7%;
   aspect-ratio: 4.1;
 }
 .dhathri img {
@@ -523,7 +507,7 @@ h1 em span {
   width: 123%;
 }
 .marine {
-  width: 8.3%;
+  width: min(8.3%, 9svh);
   aspect-ratio: 1.03;
 }
 .marine img {
@@ -531,7 +515,7 @@ h1 em span {
   filter: grayscale(1) brightness(1.25) contrast(1.8);
 }
 .ocular {
-  width: 11.8%;
+  width: 12.6%;
   aspect-ratio: 2.95;
 }
 .ocular img {
@@ -539,7 +523,7 @@ h1 em span {
   filter: grayscale(1) invert(1) contrast(1.6);
 }
 .telal {
-  width: 13.2%;
+  width: 14.1%;
   aspect-ratio: 4.35;
 }
 .telal img {
@@ -561,14 +545,14 @@ h1 em span {
     min-height: min(68vw, 100svh - var(--nav) - var(--rail));
   }
   .portrait {
-    width: min(112%, 66svh);
+    width: min(107%, 62svh);
     margin-left: 0;
   }
   .lead {
     font-size: 1.06rem;
   }
   .clients h2 {
-    font-size: 0.64rem;
+    font-size: 1.12rem;
   }
   .fill {
     font-size: 1rem;
@@ -599,9 +583,7 @@ h1 em span {
   .lead {
     font-size: 1rem;
   }
-  .actions {
-    gap: 10px;
-  }
+
   .icon {
     width: 44px;
     height: 44px;
@@ -612,8 +594,9 @@ h1 em span {
     padding-inline: 19px;
     margin-right: 3px;
   }
-  .talk {
-    min-height: 44px;
+
+  .clients h2 {
+    font-size: 1rem;
   }
   .clients {
     gap: 3%;
@@ -630,9 +613,8 @@ h1 em span {
   }
   .talk {
     margin-left: auto;
-    gap: 12px;
-    min-height: 42px;
-    padding: 0 18px;
+    gap: 8px;
+    min-height: 44px;
     font-size: 0.93rem;
   }
   .menu {
@@ -682,15 +664,14 @@ h1 em span {
     left: auto;
     right: 5px;
   }
-  .intro {
-    background-position: center;
-    background-image: radial-gradient(ellipse 80% 32% at 60% 61%, #3b2417, transparent);
+  .bio {
+    padding-bottom: 0;
   }
   .hero {
     grid-template-columns: 100%;
     min-height: 0;
     gap: clamp(22px, 3.7svh, 42px);
-    padding-block: clamp(22px, 3.7svh, 46px) 30px;
+    padding-top: clamp(22px, 3.7svh, 46px);
     max-width: 510px;
   }
   .eyebrow {
@@ -720,7 +701,8 @@ h1 em span {
     height: 46px;
   }
   .portrait {
-    width: min(99%, 43svh, 430px);
+    width: min(94%, 39svh, 414px);
+    margin-inline: auto;
     min-width: 78%;
     justify-self: center;
   }
@@ -730,7 +712,8 @@ h1 em span {
     padding-block: 16px 34px;
   }
   .clients h2 {
-    margin-bottom: 15px;
+    margin-bottom: 20px;
+    font-size: clamp(1.42rem, 6.5vw, 2.1rem);
   }
   .clients h2 br {
     display: none;
@@ -747,7 +730,7 @@ h1 em span {
     width: 95%;
   }
   .clients .marine {
-    width: 52%;
+    width: 55%;
   }
   .clients .dhathri,
   .clients .ocular {
@@ -755,9 +738,6 @@ h1 em span {
   }
 }
 @media (max-width: 360px) {
-  .actions {
-    gap: 8px;
-  }
   .fill {
     min-height: 46px;
     gap: 10px;
@@ -777,16 +757,13 @@ h1 em span {
     --nav: 64px;
   }
   .hero {
-    padding-block: 20px 28px;
+    padding-top: 20px;
   }
   .actions {
     margin-top: 21px;
   }
   .intro {
     --rail: 100px;
-  }
-  .clients {
-    padding-block: 10px;
   }
 }
 @media (max-height: 800px) and (max-width: 720px) {
@@ -808,7 +785,7 @@ h1 em span {
     margin-top: clamp(15px, 2.5svh, 20px);
   }
   .portrait {
-    width: min(100%, clamp(37svh, 65svh - 167px, 40svh));
+    width: min(100%, clamp(34svh, 58svh - 144px, 37svh));
     min-width: 0;
   }
 }
@@ -823,12 +800,15 @@ h1 em span {
     min-height: calc(100svh - var(--nav));
     max-width: min(1320px, 216svh);
     gap: 0;
-    padding-block: 8px 14px;
+    padding-top: 8px;
   }
   .wordmark {
     font-size: 2.15rem;
   }
-  .talk,
+  .talk {
+    font-size: 0.94rem;
+    padding-inline: 0;
+  }
   .fill {
     font-size: 0.9rem;
     min-height: 42px;
@@ -840,8 +820,10 @@ h1 em span {
     width: 42px;
     height: 42px;
   }
+  .bio {
+    padding-bottom: 14px;
+  }
   .actions {
-    gap: 8px;
     margin-top: clamp(10px, 3svh, 18px);
   }
   .lead {
@@ -860,7 +842,7 @@ h1 em span {
     margin-block: 0.16em 0.19em;
   }
   .portrait {
-    width: min(108%, 80svh);
+    width: min(105%, 77svh);
     min-width: 0;
   }
 }
@@ -998,7 +980,7 @@ figcaption a:hover svg {
   overflow: hidden;
   position: relative;
   isolation: isolate;
-  border-radius: 22px;
+  border-radius: 16px;
 }
 .project-art::after,
 .venn span::after {
@@ -1015,28 +997,31 @@ figcaption a:hover svg {
   transition: transform 0.75s var(--ease);
 }
 .ads {
-  background: radial-gradient(ellipse at 80% 70%, #acbeff, #6670ec 54%, #322793);
+  background: radial-gradient(ellipse at 20% 90%, #ada6ff, #605cc5 54%, #302a60);
 }
 .ads .big-x {
   position: absolute;
-  height: 125%;
-  width: 80%;
+  height: 118%;
+  width: 78%;
   color: #fff;
-  inset: -12% auto auto -12%;
-  opacity: 0.9;
-  transform: rotate(-8deg);
+  inset: -9% auto auto -9%;
+  opacity: 0.66;
+  transition: transform 0.75s var(--ease);
 }
 .ads img {
   width: 56%;
   top: 9%;
-  left: 33%;
+  left: 35%;
   border: 5px solid #18171c;
   box-shadow: 5px 25px 60px #15134999;
   border-radius: 16px;
-  transform: rotate(6deg);
+  transform: rotate(-4deg);
 }
-.project:hover .ads img {
-  transform: translateX(-4%) rotate(0) scale(1.11);
+.project:is(:hover, :focus-within) .big-x {
+  transform: scale(1.12) translateX(-5%);
+}
+.project:is(:hover, :focus-within) .ads img {
+  transform: translateX(-5%) rotate(0) scale(1.065);
 }
 .design {
   z-index: 3;
@@ -1048,7 +1033,7 @@ figcaption a:hover svg {
   object-fit: cover;
   transform: scale(1.15);
 }
-.project:hover .design img {
+.project:is(:hover, :focus-within) .design img {
   transform: scale(1.22);
 }
 .play {
@@ -1080,6 +1065,15 @@ figcaption a:hover svg {
   background: var(--accent);
 }
 
+.project h3 em {
+  font-size: 1.12em;
+  line-height: 0.85;
+  color: #b33b13;
+  white-space: nowrap;
+}
+.project .under svg {
+  color: #b33b13;
+}
 .project-art:focus-visible {
   outline-offset: 3px;
 }
@@ -1099,9 +1093,9 @@ figcaption a:hover svg {
   font-size: clamp(1.6rem, 2.4vw, 2.42rem);
   letter-spacing: -0.045em;
   line-height: 1.16;
-  max-width: 26ch;
+  max-width: 100%;
   margin: 11px 0 16px;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 @media (min-width: 961px) and (min-aspect-ratio: 3/2) {
   .headline .heading {
@@ -1112,7 +1106,7 @@ figcaption a:hover svg {
   }
   .ads img {
     width: 53%;
-    left: 34%;
+    left: 37%;
     top: 8%;
   }
   .project h3 {
@@ -1121,64 +1115,77 @@ figcaption a:hover svg {
   }
 }
 .writing {
-  padding-top: clamp(78px, 8vw, 128px);
-  scroll-margin-top: -22px;
+  background: #eeeae2;
+  color: var(--bg);
+}
+.writing .wrap {
+  display: grid;
+  grid-template-columns: 32% 63%;
+  column-gap: 5%;
+  align-items: start;
+}
+.writing .heading em {
+  display: block;
+  margin-top: 0.1em;
+}
+.writing .heading span {
+  margin-left: 0.03em;
 }
 .samples {
-  margin-top: 40px;
-  border-top: 1px solid #c8c6c1;
+  border-top: 1px solid #bcb8b0;
 }
 .samples a {
   display: grid;
-  grid-template-columns: 14% 1fr 23% auto;
-  gap: 14px;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
   align-items: center;
-  padding-block: 28px;
-  border-bottom: 1px solid #c8c6c1;
-  isolation: isolate;
+  padding: clamp(21px, 2vw, 32px) 0;
+  border-bottom: 1px solid #c9c4ba;
   position: relative;
+}
+.samples a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: #ce4213;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease);
+}
+.samples a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+.samples .label {
+  color: #aa390e;
+  font-size: 0.75rem;
 }
 .topic {
   text-wrap: pretty;
-  font: 560 clamp(1.23rem, 1.68vw, 1.7rem)/1.25 var(--head);
-  letter-spacing: -0.03em;
+  font: 540 clamp(1.37rem, 2.02vw, 2.04rem)/1.16 var(--head);
+  letter-spacing: -0.042em;
+  transition: transform 0.38s var(--ease);
 }
 .type,
 .credit {
-  color: #65625f;
-  font-size: 0.985rem;
-}
-.samples a::before {
-  content: '';
-  position: absolute;
-  inset: 0 -1.6%;
-  z-index: -1;
-  background: #eeebe2;
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.4s var(--ease);
-}
-.samples a:is(:hover, :focus-visible)::before {
-  transform: scaleY(1);
+  color: #5d5953;
+  font-size: 0.96rem;
 }
 .samples svg {
-  height: 44px;
-  width: 44px;
-  padding: 10px;
-  border: 1px solid #cbc9c2;
-  border-radius: 50%;
-  transition:
-    transform 0.4s var(--ease),
-    background 0.3s,
-    border-color 0.3s;
+  grid-area: 1/2/4/3;
+  width: 30px;
+  height: 30px;
 }
 .samples a:is(:hover, :focus-visible) svg {
-  background: var(--accent);
-  border-color: var(--accent);
-  transform: rotate(45deg);
+  color: #aa390e;
+  transform: translate(3px, -3px);
+}
+.samples a:is(:hover, :focus-visible) .topic {
+  transform: translateX(5px);
 }
 .credit {
-  margin-top: 25px;
+  grid-column: 2;
+  margin-top: 24px;
   font-size: 0.92rem;
 }
 .credit a {
@@ -1212,47 +1219,28 @@ figcaption a:hover svg {
   aspect-ratio: 1;
   border-radius: 50%;
   mix-blend-mode: screen;
-  border: 1px solid #ffffff3a;
+  box-shadow: 0 0 42px -14px var(--halo);
   transition:
     transform 0.65s var(--ease),
     opacity 0.55s;
 }
-.venn svg {
-  position: absolute;
-  width: 21%;
-  height: 21%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 .writing-ball {
-  background: radial-gradient(ellipse at 45% 60%, #5f1905, #ff5c21 73%);
+  --halo: #ff5c2180;
+  background: radial-gradient(ellipse at 45% 60%, #9c2c06, #ff682c 73%);
   top: 0;
   left: 18%;
 }
-.writing-ball svg {
-  top: 24%;
-  left: 39.5%;
-}
 .strategy-ball {
-  background: radial-gradient(ellipse at 62% 44%, #181343, #504fff 74%);
+  --halo: #5550ff80;
+  background: radial-gradient(ellipse at 62% 44%, #251c82, #6358fc 74%);
   bottom: 0;
   left: 0;
 }
-.strategy-ball svg {
-  top: 48%;
-  left: 24%;
-}
 .growth-ball {
-  background: radial-gradient(ellipse at 40% 46%, #0b3022, #57af89 73%);
+  --halo: #55ba8680;
+  background: radial-gradient(ellipse at 40% 46%, #10513b, #54c191 73%);
   bottom: 0;
   right: 0;
-}
-.growth-ball svg {
-  top: 48%;
-  right: 24%;
 }
 .venn span::after {
   opacity: 0.55;
@@ -1278,8 +1266,17 @@ figcaption a:hover svg {
 .skill-list {
   counter-reset: service;
 }
+.skill-list > div::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left;
+}
 .skill-list > div {
-  border-top: 1px solid var(--rule);
   padding: clamp(24px, 2.65vw, 42px) 0 clamp(24px, 2.65vw, 42px) 13%;
   position: relative;
   counter-increment: service;
@@ -1383,8 +1380,31 @@ figcaption span {
   color: var(--muted);
   margin-top: 4px;
 }
-.steps {
+.playback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-top: 20px;
+}
+.rotation {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+}
+.rotation svg {
+  width: 17px;
+  height: 17px;
+}
+.rotation:hover {
+  color: var(--accent);
+}
+.rotation.paused .pause-mark,
+.rotation:not(.paused) .play-mark {
+  display: none;
+}
+.steps {
   gap: 0;
   align-items: center;
 }
@@ -1421,40 +1441,31 @@ figcaption span {
   position: relative;
   isolation: isolate;
 }
-.flourish {
+.contact::after {
+  content: '';
   position: absolute;
-  z-index: -1;
+  inset: -30%;
+  z-index: -2;
   pointer-events: none;
-  width: auto;
-  height: min(42%, 26vw, 360px);
-  top: -8%;
-  right: -6%;
-  color: var(--paper);
-  fill: currentColor;
+  background:
+    radial-gradient(ellipse 43% 52% at 68% 62%, #ffbf65, transparent),
+    radial-gradient(ellipse 40% 54% at 18% 30%, #ff4620, transparent);
 }
-.flourish:nth-child(2) {
-  top: auto;
-  right: auto;
-  left: -6%;
-  bottom: -8%;
-  transform: rotate(180deg);
-}
-
 .contact::before {
-  opacity: 0.38;
+  opacity: 0.22;
   mix-blend-mode: overlay;
   mask-image: none;
 }
 .contact .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 50px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: clamp(26px, 4.5svh, 48px);
+  padding-block: clamp(54px, 7svh, 110px);
 }
 .contact h2 {
-  font-size: clamp(5rem, 11.6vw, 11rem);
-  letter-spacing: -0.075em;
-  margin-left: -0.04em;
+  font-size: min(17vw, 25svh, 16rem);
+  letter-spacing: -0.07em;
   line-height: 1;
 }
 .contact h2 span {
@@ -1468,7 +1479,8 @@ figcaption span {
 }
 .connect {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
 }
 .connect .pill {
@@ -1476,7 +1488,7 @@ figcaption span {
   gap: 14px;
   justify-content: flex-start;
   border-color: var(--bg);
-  min-width: 280px;
+  padding-inline: 28px;
 }
 .connect svg:last-child {
   margin-left: auto;
@@ -1626,20 +1638,19 @@ dialog .icon:hover {
     font-size: 0.68rem;
   }
   .topic {
-    font-size: 1.18rem;
+    font-size: 1.31rem;
   }
   .type {
     font-size: 0.9rem;
   }
   .connect .pill {
-    min-width: 255px;
     gap: 9px;
     padding-inline: 16px;
     font-size: 0.97rem;
     min-height: 54px;
   }
   .contact p {
-    max-width: 32ch;
+    margin-inline: auto;
   }
 }
 @media (max-width: 720px) {
@@ -1679,8 +1690,11 @@ dialog .icon:hover {
     border-width: 3px;
     border-radius: 10px;
   }
-  .writing {
-    padding-top: 68px;
+  .writing .wrap {
+    display: block;
+  }
+  .writing .heading em {
+    display: inline;
   }
   .samples {
     margin-top: 28px;
@@ -1695,11 +1709,9 @@ dialog .icon:hover {
     letter-spacing: 0.1em;
   }
   .samples svg {
-    grid-area: 1/2/4/3;
     place-self: center end;
-    width: 34px;
-    height: 34px;
-    padding: 6px;
+    width: 24px;
+    height: 24px;
   }
   .type,
   .credit {
@@ -1756,27 +1768,16 @@ dialog .icon:hover {
   figcaption span {
     font-size: 0.93rem;
   }
-  .contact .wrap {
-    display: block;
-  }
-  .flourish {
-    height: min(31%, 41vw);
-    top: -5%;
-    right: -12%;
-  }
-  .flourish:nth-child(2) {
-    left: -12%;
-    bottom: -5%;
-  }
   .contact h2 {
-    font-size: clamp(4rem, 21vw, 6rem);
+    font-size: 22vw;
   }
   .contact p {
-    margin-top: 17px;
+    margin-top: 14px;
+    max-width: 30ch;
   }
   .connect {
-    margin-top: 29px;
-    max-width: 335px;
+    flex-direction: column;
+    width: min(100%, 310px);
   }
   .connect .pill {
     padding-inline: 22px;
@@ -1849,50 +1850,29 @@ dialog .icon:hover {
   }
 }
 
-@media (max-height: 700px) {
-  .flourish {
-    height: 34%;
-  }
-}
-@media (max-height: 760px) and (max-width: 720px) {
-  .flourish {
-    height: 26%;
-    top: -7%;
-  }
-  .flourish:nth-child(2) {
-    bottom: -7%;
-  }
-}
-@media (max-height: 560px) {
-  .flourish {
-    display: none;
-  }
-}
 @media (max-height: 560px) and (min-width: 540px) {
   .section {
     padding-block: 36px;
   }
-  .writing {
-    padding-top: 48px;
-  }
   .contact .wrap {
-    display: flex;
+    padding-block: 20px;
     gap: 18px;
   }
   .contact h2 {
-    font-size: min(9vw, 5rem);
+    font-size: min(13vw, 21svh);
   }
   .contact p {
-    margin-top: 10px;
+    margin-top: 8px;
+    max-width: none;
     font-size: 1rem;
   }
   .connect {
-    margin: 0;
+    flex-direction: row;
+    width: auto;
   }
   .connect .pill {
-    min-width: 228px;
-    padding: 0 12px;
-    min-height: 46px;
+    padding-inline: 15px;
+    min-height: 44px;
     font-size: 0.91rem;
   }
   :root {
@@ -1904,65 +1884,47 @@ dialog .icon:hover {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
 }
-@keyframes typeset {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em) rotate(3deg);
-    clip-path: inset(0 -12% 100% -12%);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(-30% -12% -45% -12%);
-  }
-}
-@keyframes arrive {
-  from {
-    opacity: 0.6;
-    transform: translateY(10px);
-  }
-}
-@keyframes develop {
-  from {
-    opacity: 0;
-    transform: scale(0.82);
-  }
-}
-@keyframes trace {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes shine {
+@keyframes warmth {
   0% {
-    scale: 0;
-    rotate: -60deg;
+    transform: translate(-6%, -3%) scale(1);
+    opacity: 0.78;
   }
-  65% {
-    scale: 1.25;
-    rotate: 12deg;
+  50% {
+    transform: translate(5%, -6%) scale(1.13);
+    opacity: 1;
   }
   100% {
-    scale: 1;
-    rotate: 0deg;
+    transform: translate(2%, 6%) scale(0.97);
+    opacity: 0.9;
   }
 }
-@keyframes turn {
-  to {
-    transform: rotate(1turn);
-  }
-}
-@keyframes separate {
+@keyframes sunlight {
   from {
-    translate: var(--inset);
-    scale: 0.72;
+    transform: translate(14%, 6%) scale(0.94);
+    opacity: 0.63;
+  }
+  to {
+    transform: translate(-11%, -5%) scale(1.08);
+    opacity: 0.98;
+  }
+}
+@keyframes bloom {
+  from {
     opacity: 0;
+    scale: 0.45;
+    translate: var(--inset);
+  }
+  65% {
+    opacity: 1;
+    scale: 1.045;
+  }
+}
+@keyframes rule {
+  from {
+    transform: scaleX(0);
   }
 }
 @keyframes slide {
@@ -1983,67 +1945,20 @@ dialog .icon:hover {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bio .eyebrow {
-    animation: rise 0.65s var(--ease);
+  .portrait::before {
+    animation: warmth 9s ease-in-out infinite alternate;
   }
-  .eyebrow svg {
-    transform: rotate(var(--turn, 0deg));
-    animation: shine 0.85s var(--ease);
+  .portrait::after {
+    animation: sunlight 7s ease-in-out infinite alternate;
   }
-  h1 .first,
-  h1 em {
-    transform-origin: left center;
-    animation: typeset 0.8s var(--ease) backwards;
+  .contact::after {
+    animation: sunlight 8s ease-in-out infinite alternate;
   }
-  h1 em {
-    animation-delay: 0.1s;
-  }
-  .lead {
-    animation: rise 0.7s 0.2s var(--ease) backwards;
-  }
-  .actions {
-    animation: arrive 0.7s 0.28s var(--ease) backwards;
-  }
-  .sun {
-    animation: develop 0.9s var(--ease);
-  }
-  .subject {
-    transform-origin: 325px 550px;
-    animation: develop 1s var(--ease);
-  }
-  .orbit {
-    transform: rotate(calc(var(--turn, 0deg) * 0.14 + var(--tilt, 0deg)));
-    transition: transform 0.7s var(--ease);
-  }
-  .ring,
-  .glints path {
-    stroke-dasharray: 1;
-    animation: trace 1.05s 0.26s var(--ease) backwards;
-  }
-  .glints path {
-    animation-duration: 0.36s;
-    animation-delay: 0.62s;
-  }
-  .glints path:nth-child(2) {
-    animation-delay: 0.71s;
-  }
-  .glints path:nth-child(3) {
-    animation-delay: 0.8s;
-  }
-  .spark {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: shine 0.65s 0.75s var(--ease) backwards;
-  }
-  .seal {
-    animation: develop 0.65s 0.42s var(--spring) backwards;
-  }
-  .seal-text {
-    rotate: var(--turn, 0deg);
-    animation: turn 28s linear infinite;
-  }
-  .seal:is(:hover, :focus-visible) .seal-text {
-    animation-play-state: paused;
+  .bio .eyebrow,
+  h1,
+  .lead,
+  .portrait > svg {
+    animation: rise 0.72s var(--ease);
   }
   .entered {
     animation: rise 0.72s var(--delay) var(--ease) backwards;
@@ -2065,7 +1980,26 @@ dialog .icon:hover {
     --inset: -25% -12%;
   }
   .venn.entered span {
-    animation: separate 0.98s var(--ease) backwards;
+    animation: bloom 1.22s var(--ease) backwards;
+  }
+  .venn.entered span:nth-child(2) {
+    animation-delay: 0.17s;
+  }
+  .venn.entered span:nth-child(3) {
+    animation-delay: 0.34s;
+  }
+  .skill-list .entered {
+    animation: none;
+  }
+  .skill-list .entered::after {
+    animation: rule 0.85s var(--delay) var(--ease) backwards;
+  }
+  .skill-list .entered::before,
+  .skill-list .entered h3 {
+    animation: rise 0.72s calc(var(--delay) + 0.08s) var(--ease) backwards;
+  }
+  .skill-list .entered p {
+    animation: rise 0.8s calc(var(--delay) + 0.18s) var(--ease) backwards;
   }
   .quotes.backward {
     --shift: -26px;

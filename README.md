@@ -10,9 +10,9 @@ Serve this folder with any static web server. With Python 3 installed, run `pyth
 
 ## Make changes
 
-- Edit `index.html` for copy, case studies, contact links and search metadata. Keep the LinkedIn and X links in the hero, contact section and structured data in sync.
-- Edit `style.css` for layouts, colors and animation. The portrait uses an SVG clipping path matched to the photo in `assets/rahul.webp`. The name, portrait, and section entrances respect the browser’s reduced motion setting.
-- Edit `app.js` for the mobile menu, scroll progress, active navigation, section entrances, dialogs and swipeable testimonials. Keep one selector button per testimonial.
+- Edit `index.html` for copy, case studies, contact links and search metadata. Keep the LinkedIn and X links in the contact section and structured data in sync.
+- Edit `style.css` for layouts, colors and animation. The portrait uses an SVG clipping path matched to the photo in `assets/rahul.webp`. The ambient gradients and section animations respect the browser’s reduced motion setting.
+- Edit `app.js` for the mobile menu, scroll progress, active navigation, section entrances, dialogs and swipeable testimonials. The quotes rotate every five seconds while in view. Visitors can pause or restart the rotation. Reduced motion starts it paused. Keep one selector button per testimonial.
 - When changing the public URL, update the canonical link, social metadata and structured data in `index.html`, along with the link above.
 
 ## Publish
