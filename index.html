@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191817">
+  <meta name="theme-color" content="#11110f">
   <title>Rahul Pradeep — Content Strategist &amp; Ghostwriter</title>
   <meta name="description" content="Content strategy, ghostwriting and video scripts for founders and brands. See Rahul Pradeep’s work for Exceedios, THiNC, Dhathri, Akam and Ekaa.">
   <link rel="canonical" href="https://jedix420.github.io/rahulsportfolio/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" as="font" href="./assets/fonts/Inter_700Bold.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="font" href="./assets/fonts/DMSans_400Regular.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="./assets/rahul.webp">
+  <link rel="preload" as="font" href="./assets/fonts/DMSans-Variable.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./assets/fonts/Newsreader-Italic.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" fetchpriority="high" href="./assets/rahul.webp">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rahul Pradeep — Content Strategist &amp; Ghostwriter">
   <meta property="og:description" content="From a dormant X account to 3,000+ followers in six months. Explore my case studies, scripts and strategy work.">
   <meta property="og:url" content="https://jedix420.github.io/rahulsportfolio/">
-  <meta property="og:image" content="https://jedix420.github.io/rahulsportfolio/assets/cover.jpg">
+  <meta property="og:image" content="https://jedix420.github.io/rahulsportfolio/assets/cover.jpg?v=2">
   <meta property="og:image:alt" content="Rahul Pradeep, content strategist and ghostwriter">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@thebrandxguy">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script defer src="./app.js?v=2"></script>
   <noscript>
     <style>
       .menu,.controls,.steps,[data-dialog]{display:none}
@@ -36,6 +36,9 @@
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="burst" viewBox="0 0 32 32">
+      <path d="M16 0v32M0 16h32M2.14 8l27.72 16M8 2.14l16 27.72M2.14 24 29.86 8M8 29.86 24 2.14" fill="none" stroke="currentColor" stroke-width="3.6"/>
+    </symbol>
     <symbol id="arrow" viewBox="0 0 24 24">
       <path d="M5 19 19 5M5.5 5H19v13.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
@@ -51,7 +54,7 @@
   </svg>
   <header>
     <div class="wrap bar">
-      <a class="wordmark" href="#top" aria-label="Rahul Pradeep, home">rp<span>.</span></a>
+      <a class="wordmark" href="#top" aria-label="rp. Rahul Pradeep, home">rp<span>.</span></a>
       <nav aria-label="Main" id="nav">
         <a href="#about">About</a>
         <a href="#work">Work</a>
@@ -66,8 +69,8 @@
     <section class="intro" id="about" aria-labelledby="name">
       <div class="wrap hero">
         <div class="bio">
-          <p class="eyebrow">Content strategist &amp; ghostwriter</p>
-          <h1 id="name">Rahul<br>Pradeep<span>.</span></h1>
+          <p class="eyebrow"><svg aria-hidden="true"><use href="#burst"/></svg>Content strategist &amp; ghostwriter</p>
+          <h1 id="name"><span class="first">Rahul</span> <em>Pradeep<span>.</span></em></h1>
           <p class="lead">I help founders and brands turn their expertise into content that builds an audience and brings in qualified leads.</p>
           <div class="actions">
             <a class="pill fill" href="#work">View my work <svg aria-hidden="true"><use href="#down"/></svg></a>
@@ -76,11 +79,19 @@
           </div>
         </div>
         <div class="portrait">
-          <svg viewBox="0 0 650 630" role="img" aria-label="Portrait of Rahul Pradeep" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="-15 -4 680 640" role="img" aria-label="Portrait of Rahul Pradeep" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <radialGradient id="orange" cx="38%" cy="32%" r="72%">
-                <stop stop-color="#ff7a32"/><stop offset=".62" stop-color="#ff5b20"/><stop offset="1" stop-color="#ef390d"/>
+              <radialGradient id="orange" cx="32%" cy="20%" r="85%">
+                <stop stop-color="#ff993e"/><stop offset=".55" stop-color="#ff5a17"/><stop offset="1" stop-color="#e32e0b"/>
               </radialGradient>
+              <!-- Grayscale with 14% extra contrast, including in WebKit SVG images. -->
+              <filter id="mono" color-interpolation-filters="sRGB">
+                <feColorMatrix values=".242 .815 .083 0 -.07
+                                       .242 .815 .083 0 -.07
+                                       .242 .815 .083 0 -.07
+                                       0    0    0    1  0"/>
+              </filter>
+              <path id="spark" d="M0-36C3-7 7-3 34 0 7 3 3 7 0 36-3 7-7 3-34 0-7-3-3-7 0-36Z"/>
               <pattern id="grain" patternUnits="userSpaceOnUse" width="175" height="175"><image href="./assets/grain.svg" width="175" height="175"/></pattern>
               <clipPath id="disc">
                 <path d="M49 336a276 276 0 0 0 552 0V0H49Z"/>
@@ -90,22 +101,42 @@
                 <path d="M30 694Q32 684 41 666L41 648 45 614 52 601Q50 580 63 557Q64 525 91 497Q109 480 122 470L146 458 167 453 190 442 211 426 223 419 246 399 245 356Q230 337 228 319Q213 322 213 301L210 269C209 257 212 248 224 255L225 240 222 234 224 226 222 218 226 207 223 208 227 198 225 191 231 181 228 180 232 169 231 157 235 145 232 149Q235 135 247 132L255 131 262 124 260 123 273 118 270 116 284 118 291 123 296 120 302 121 312 124 318 122 326 126 335 123 332 120 344 122 351 119 363 125 369 132 370 129 379 136 387 136 392 142 405 151 404 147 411 154 407 154 416 165 419 166 419 179 423 181 419 185 423 191 419 197 423 201 420 206 421 215 416 218 418 224 414 233 408 252 405 271 402 275Q424 265 417 295L409 316Q405 328 396 335Q382 344 379 335Q377 351 373 362L370 384 391 382 403 409 405 419Q432 428 443 445L473 468Q491 485 502 503C526 519 522 599 519 643Q518 661 506 672L490 746 461 830 550 900H0Z"/>
               </clipPath>
             </defs>
-            <circle cx="325" cy="336" r="276" fill="url(#orange)"/>
-            <circle cx="325" cy="336" r="276" fill="url(#grain)" opacity=".38" style="mix-blend-mode:overlay"/>
+            <g class="sun">
+              <circle cx="325" cy="336" r="276" fill="url(#orange)"/>
+              <circle cx="325" cy="336" r="276" fill="url(#grain)" opacity=".65" style="mix-blend-mode:overlay"/>
+            </g>
             <g clip-path="url(#disc)">
-              <g transform="translate(-21 -120) scale(1.08)" clip-path="url(#figure)">
-                <image href="./assets/rahul.webp" width="600" height="900" style="filter:grayscale(1) contrast(1.09)"/>
+              <g class="subject">
+                <g transform="translate(-21 -120) scale(1.08)" clip-path="url(#figure)">
+                  <image href="./assets/rahul.webp" width="600" height="900" filter="url(#mono)"/>
+                </g>
               </g>
             </g>
-            <g class="orbit" transform="rotate(-29 325 351)">
-              <path d="M49 322C-83 457 165 492 325 492S731 457 609 331" fill="none" stroke="#f5eee4" stroke-width="1.65" stroke-linecap="round"/>
-              <path d="M49 322Q53 318 57 315" fill="none" stroke="#f5eee4" stroke-width="1.65" stroke-linecap="round"/>
-              <path d="M0-32C3-7 6-3 30 0 6 3 3 7 0 32-3 7-6 3-30 0-6-3-3-7 0-32" fill="#fff9ee" transform="translate(93 468) rotate(29)"/>
+            <g class="orbit">
+              <g transform="translate(325 336) rotate(-28)">
+                <path class="ring" pathLength="1" d="M-263-81A357 120 0 1 0 263-81" stroke="currentColor" stroke-width="1.7" fill="none"/>
+                <g transform="translate(-292.45 68.83) rotate(28)">
+                  <use class="spark" href="#spark"/>
+                </g>
+                <g transform="translate(355.04 12.54) rotate(28) scale(.6)">
+                  <use class="spark" href="#spark"/>
+                </g>
+              </g>
             </g>
-            <g stroke="#fff9ee" stroke-linecap="round" stroke-width="5" fill="none">
-              <path d="M480 118q7-22 17-42M499 131q21-22 48-38M514 148q15-5 35-6"/>
+            <g class="glints" transform="translate(-14 -14)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5.5">
+              <path pathLength="1" d="M467 99Q472 75 486 50"/>
+              <path pathLength="1" d="M487 114Q506 90 541 73"/>
+              <path pathLength="1" d="M505 133Q524 126 545 127"/>
             </g>
           </svg>
+          <a class="seal" href="#work" aria-label="Scroll to explore selected work">
+            <svg class="seal-text" viewBox="0 0 120 120" aria-hidden="true">
+              <path id="label-path" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" fill="none"/>
+              <text id="seal-label"><textPath href="#label-path" textLength="138">SCROLL TO EXPLORE • </textPath></text>
+              <use href="#seal-label" transform="rotate(180 60 60)"/>
+            </svg>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </a>
         </div>
       </div>
       <div class="wrap clients">
@@ -123,7 +154,7 @@
     <section id="work" class="paper section" aria-labelledby="work-title">
       <div class="wrap">
         <div class="row headline">
-          <h2 class="heading" id="work-title">Selected work<span>.</span></h2>
+          <h2 class="heading" id="work-title">Selected <em>work</em><span>.</span></h2>
           <a class="under" href="#writing">Writing samples <svg aria-hidden="true"><use href="#down"/></svg></a>
         </div>
         <div class="projects">
@@ -134,7 +165,7 @@
             </div>
             <p class="label">Exceedios <span>/</span> Ghostwriting on X</p>
             <h3>From a dormant account to 3,000+ followers in six months</h3>
-            <button type="button" class="under" data-dialog="exceedios" aria-haspopup="dialog" aria-label="Read the Exceedios case study">Read case study <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="under" data-dialog="exceedios" aria-haspopup="dialog" aria-label="Read case study for Exceedios">Read case study <svg aria-hidden="true"><use href="#arrow"/></svg></button>
           </article>
           <article class="project">
             <a class="project-art design" href="https://youtu.be/VXEFPpeHHOU" target="_blank" rel="noopener noreferrer" aria-label="Watch Rahul’s B.Des video on YouTube">
@@ -143,12 +174,12 @@
             </a>
             <p class="label">THiNC Institute of Design <span>/</span> Social &amp; video</p>
             <h3>Answering students’ questions in 50+ pieces of content a month</h3>
-            <button type="button" class="under" data-dialog="thinc" aria-haspopup="dialog" aria-label="Read the THiNC case study">Read case study <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="under" data-dialog="thinc" aria-haspopup="dialog" aria-label="Read case study for THiNC">Read case study <svg aria-hidden="true"><use href="#arrow"/></svg></button>
           </article>
         </div>
 
         <div id="writing" class="writing">
-          <h2 class="heading small">Writing samples<span>.</span></h2>
+          <h2 class="heading small">Writing <em>samples</em><span>.</span></h2>
           <ul class="samples">
             <li>
               <a href="https://docs.google.com/document/d/1ZxscvWLUKHUrAp_3Wz8qTg8mzo6pOhVTgyLR4PnoIBI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
@@ -189,12 +220,18 @@
     </section>
 
     <section class="wrap section skills" id="skills" aria-labelledby="skills-title">
-      <h2 class="heading" id="skills-title">What I do<span>.</span></h2>
+      <h2 class="heading" id="skills-title">What I <em>do</em><span>.</span></h2>
       <div class="services">
         <div class="venn" aria-hidden="true">
-          <span class="writing-ball"></span>
-          <span class="strategy-ball"></span>
-          <span class="growth-ball"></span>
+          <span class="writing-ball">
+            <svg viewBox="0 0 32 32"><path d="m5 27 4-11 14-12 5 5-12 14-11 4Zm4-11 7 7m4-16 5 5M5 27l7-7"/></svg>
+          </span>
+          <span class="strategy-ball">
+            <svg viewBox="0 0 32 32"><path d="m3 10 13-7 13 7-13 7zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
+          </span>
+          <span class="growth-ball">
+            <svg viewBox="0 0 32 32"><path d="m3 24 9-10 6 6L29 7M19 7h10v10"/></svg>
+          </span>
         </div>
         <div class="skill-list">
           <div>
@@ -244,13 +281,25 @@
           </figcaption>
         </figure>
       </div>
-      <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="steps" role="group" aria-label="Choose a testimonial">
+        <button type="button" aria-label="Show testimonial 1 of 3"></button>
+        <button type="button" aria-label="Show testimonial 2 of 3"></button>
+        <button type="button" aria-label="Show testimonial 3 of 3"></button>
+      </div>
     </section>
 
     <section id="contact" class="contact" aria-labelledby="contact-title">
+      <svg class="flourish" aria-hidden="true" viewBox="0 0 600 320">
+        <path d="M25 0C68 120 390 260 600 220" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <use href="#spark" transform="translate(270 178)"/>
+      </svg>
+      <svg class="flourish" aria-hidden="true" viewBox="0 0 600 320">
+        <path d="M25 0C68 120 390 260 600 220" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <use href="#spark" transform="translate(270 178)"/>
+      </svg>
       <div class="wrap section">
         <div>
-          <h2 id="contact-title">Let’s talk<span>.</span></h2>
+          <h2 id="contact-title">Let’s <em>talk</em><span>.</span></h2>
           <p>Tell me what you’re building and who you want to reach.</p>
         </div>
         <div class="connect">
@@ -265,7 +314,7 @@
     </section>
   </main>
   <footer class="wrap row">
-    <a class="wordmark" href="#top" aria-label="Rahul Pradeep, home">rp<span>.</span></a>
+    <a class="wordmark" href="#top" aria-label="rp. Rahul Pradeep, home">rp<span>.</span></a>
     <p>© 2026 Rahul Pradeep</p>
     <a href="#top">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a>
   </footer>
@@ -317,7 +366,7 @@
   <dialog id="thinc" aria-labelledby="case-th-title">
     <form method="dialog"><button type="submit" class="icon" aria-label="Close case study" autofocus>×</button></form>
     <div class="case">
-      <p class="eyebrow">Content writer · 2025–2026</p>
+      <p class="eyebrow"><svg aria-hidden="true"><use href="#burst"/></svg>Content writer · 2025–2026</p>
       <h2 class="heading small" id="case-th-title">THiNC Institute of Design<span>.</span></h2>
       <p>What can you do with a design degree? How is it different from architecture? At THiNC, I used questions from students and parents as starting points for social posts and YouTube scripts.</p>
       <h3>Making career choices clearer</h3>

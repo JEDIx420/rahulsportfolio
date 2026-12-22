@@ -11,8 +11,8 @@ Serve this folder with any static web server. With Python 3 installed, run `pyth
 ## Make changes
 
 - Edit `index.html` for copy, case studies, contact links and search metadata. Keep the LinkedIn and X links in the hero, contact section and structured data in sync.
-- Edit `style.css` for layouts, the color palette and responsive behavior. The portrait uses an SVG clipping path matched to the photo in `assets/rahul.webp`.
-- Edit `app.js` for the mobile menu, active navigation, dialogs and swipeable testimonials. Keep one progress dot per testimonial.
+- Edit `style.css` for layouts, colors and animation. The portrait uses an SVG clipping path matched to the photo in `assets/rahul.webp`. The name, portrait, and section entrances respect the browser’s reduced motion setting.
+- Edit `app.js` for the mobile menu, scroll progress, active navigation, section entrances, dialogs and swipeable testimonials. Keep one selector button per testimonial.
 - When changing the public URL, update the canonical link, social metadata and structured data in `index.html`, along with the link above.
 
 ## Publish
@@ -21,8 +21,8 @@ GitHub Pages serves the root of `main`. Changes pushed to this branch publish au
 
 ## Checks before publishing
 
-Test the navigation, focus order, dialogs, Escape key, testimonial arrows and contact links. Verify the layouts in portrait and landscape, including widths of 320, 390, 768, 1024 and 1440 pixels. Review linked Google Docs in a signed-out browser after changing sharing settings.
+Test the navigation, focus order, dialogs, Escape key, testimonial controls and contact links. Check both standard and reduced motion. Verify that “Let’s talk” and “View my work” are visible without scrolling at 320 × 568, 390 × 844, 568 × 320, 844 × 390, 768 × 1024, 1280 × 720 and 1440 × 900. Review linked Google Docs in a signed-out browser after changing sharing settings.
 
 ## Assets
 
-The portrait, project imagery and client logos come from Rahul’s supplied portfolio. The case studies use reported results. All trademarks belong to their owners. Inter and DM Sans are self-hosted under the SIL Open Font License. License files are in `assets/fonts`.
+The portrait, project imagery and client logos come from Rahul’s supplied portfolio. The case studies use reported results. All trademarks belong to their owners. The site uses self-hosted DM Sans and Newsreader under the SIL Open Font License. License files are in `assets/fonts`. The social preview in `assets/cover.jpg` is a 1200 × 630 rendering of the cover with Rahul’s X handle.
